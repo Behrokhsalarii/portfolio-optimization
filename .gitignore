@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environments and editors
+.env
+.idea/
+.vscode/
+.DS_Store
+
+# The frozen snapshot is committed on purpose (it is the study's input of record).
+!data/prices_snapshot.parquet
+
+# Artefacts are committed too - the report quotes them - but matplotlib's cache is not.
+matplotlib/
+
+# One-off CLI outputs (demo runs, not the study's artefacts).
+reports/backtest_cli_metrics.csv
+artifacts/backtest_cli_metadata.json

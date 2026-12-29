@@ -1,0 +1,4 @@
+accounting,final_growth,cagr,annual_turnover,cost_bps,max_end_weight,max_end_weight_asset,note
+"daily rebalanced (theoretical, costless)",12.01667156,0.2312337453,203.4325292,0,0.1,JPM,what the original notebook reported as 'the backtest'
+"monthly rebalanced, share accounting",11.9215441,0.2304153029,1.216837918,10,0.1,JPM,"drift inside each month, costs on traded notional"
+"buy and hold, shares never traded",31.79061247,0.3379278593,0,0,0.7724710922,NVDA,the portfolio a discrete share order actually becomes

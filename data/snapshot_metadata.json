@@ -1,0 +1,27 @@
+{
+  "downloaded_utc": "2026-12-29T14:04:07+00:00",
+  "file": "prices_snapshot.parquet",
+  "rows": 3013,
+  "sha256": "07d490bbcb3b692afbce4a5765dc15b22f0f087d114b3ea3fdc6ba3e87ceb1fd",
+  "source": "Yahoo Finance via yfinance (adjusted close, auto_adjust=True)",
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "GOOGL",
+    "AMZN",
+    "NVDA",
+    "JPM",
+    "V",
+    "JNJ",
+    "PG",
+    "XOM",
+    "UNH",
+    "HD",
+    "SPY",
+    "^IRX"
+  ],
+  "window": [
+    "2015-01-02",
+    "2026-12-24"
+  ]
+}

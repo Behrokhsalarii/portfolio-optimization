@@ -1,0 +1,4 @@
+sigma,l1_first_half_vs_second_half,l1_first_half_vs_full,l1_second_half_vs_full,first_half_max_weight_asset,second_half_max_weight_asset
+sample,0.32049251,0.2270865324,0.0974679159,JPM,JPM
+ledoit_wolf,0.3222281523,0.2274003355,0.09880283478,JPM,JPM
+oas,0.3213050879,0.2271830419,0.09816828141,JPM,JPM

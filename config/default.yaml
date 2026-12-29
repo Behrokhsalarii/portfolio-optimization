@@ -1,0 +1,76 @@
+# ---------------------------------------------------------------------------
+# Shipped configuration. Every number the README quotes is produced by running
+# this file through the CLI. Changing anything here changes the headline table,
+# so treat it as part of the result, not as a tuning surface.
+# ---------------------------------------------------------------------------
+project:
+  name: portfolio-optimization
+  seed: 20260101            # single source of randomness (MC draws, bootstrap starts)
+
+data:
+  snapshot: data/prices_snapshot.parquet
+  # 12 US large caps, deliberately spread over 6 sectors (see data/README.md for
+  # the survivorship disclosure that accompanies this universe everywhere).
+  universe: [AAPL, MSFT, GOOGL, AMZN, NVDA, JPM, V, JNJ, PG, XOM, UNH, HD]
+  benchmark: SPY
+  rf_ticker: "^IRX"          # 13-week T-bill discount yield, % annualised
+  start: "2015-01-02"
+  end: "2026-12-28"
+  min_observations: 1500
+
+returns:
+  convention: simple         # simple daily pct_change for accounting
+  trading_days: 252
+
+estimation:
+  mu: capm_spy               # shipped estimator: CAPM with an EXPLICIT SPY market
+  sigma: ledoit_wolf         # shipped covariance estimator
+  shrinkage_target: constant_variance
+  bl_tau: 0.05               # Black-Litterman (opt-in) prior uncertainty
+  bl_views: []               # e.g. [[NVDA, 0.10]] absolute annual excess views
+  bl_view_confidence: 0.5
+
+optimization:
+  objective: max_sharpe
+  # Shipped configuration is chosen on OUT-OF-SAMPLE stability, not in-sample
+  # Sharpe (see reports/e4_constraints_grid.csv and the selection rule in the
+  # README). The grid's best out-of-sample Sharpe (0.87 net of 10bps) and its
+  # smallest drawdown come from the tightest cap and the strongest shrinkage
+  # toward equal weight - i.e. the data says "do not trust the point estimates".
+  max_weight: 0.10           # hard cap; 12 names => equal weight is 8.33%
+  min_weight: 0.0
+  l2_lambda: 1.0             # L2 penalty toward the reference weights
+  l2_reference: equal_weight
+  long_only: true
+  frontier_points: 60
+  slsqp_starts: 8
+
+backtest:
+  window_years: 5            # estimation window (rolling); expanding if window_type=expanding
+  window_type: rolling
+  rebalance: monthly         # monthly | quarterly
+  cost_bps: 10               # charged on traded notional, one side
+  rebalance_band: 0.0        # skip a rebalance if L1 drift below this band
+  initial_capital: 1000000
+  rf_mode: series            # series | constant
+  rf_constant: 0.02
+
+risk:
+  confidence: [0.95, 0.99]
+  horizon_days: 1
+  notional: 1000000
+  ewma_halflife: 63
+
+allocation:
+  capital: 100000
+  fee_bps: 5
+  lot_size: 1
+  cash_buffer_pct: 0.0
+
+experiments:
+  cost_grid_bps: [0, 5, 10, 25]
+  max_weight_grid: [1.0, 0.30, 0.20, 0.10]
+  l2_grid: [0.0, 0.25, 1.0]
+  rf_sensitivity: [0.0, 0.02, 0.04]
+  mc_draws: 20000
+  bootstrap_reps: 200

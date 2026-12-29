@@ -1,0 +1,89 @@
+cff-version: 1.2.0
+message: "If you use this code or the study it implements, please cite it as below."
+title: "Portfolio optimisation under estimation error: a walk-forward, share-accounted study"
+abstract: >-
+  A reproducible research pipeline for mean-variance portfolio optimisation on a frozen,
+  hashed snapshot of twelve US large caps (2015-2026). It cross-validates three independent
+  optimiser implementations, documents the CAPM equal-weight trap as a negative control,
+  backtests with share-level accounting and transaction costs, and validates one-day VaR
+  with Kupiec coverage tests. The out-of-sample result is reported as measured: the
+  regularised optimiser beats the index but not 1/N.
+authors:
+  - family-names: "Salari"
+    given-names: "Behrokh"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/Behrokhsalarii/portfolio-optimization"
+keywords:
+  - portfolio optimization
+  - markowitz
+  - estimation error
+  - capm
+  - backtesting
+  - value at risk
+  - reproducibility
+  - quantitative finance
+references:
+  - type: article
+    title: "Portfolio Selection"
+    authors:
+      - family-names: "Markowitz"
+        given-names: "Harry"
+    year: 1952
+    journal: "The Journal of Finance"
+    volume: 7
+    issue: 1
+    start: 77
+    end: 91
+    doi: "10.1111/j.1540-6261.1952.tb01525.x"
+  - type: article
+    title: "The Markowitz Optimization Enigma: Is 'Optimized' Optimal?"
+    authors:
+      - family-names: "Michaud"
+        given-names: "Richard O."
+    year: 1989
+    journal: "Financial Analysts Journal"
+    volume: 45
+    issue: 1
+    start: 31
+    end: 42
+  - type: article
+    title: "Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?"
+    authors:
+      - family-names: "DeMiguel"
+        given-names: "Victor"
+      - family-names: "Garlappi"
+        given-names: "Lorenzo"
+      - family-names: "Uppal"
+        given-names: "Raman"
+    year: 2009
+    journal: "The Review of Financial Studies"
+    volume: 22
+    issue: 5
+    start: 1915
+    end: 1953
+  - type: article
+    title: "A well-conditioned estimator for large-dimensional covariance matrices"
+    authors:
+      - family-names: "Ledoit"
+        given-names: "Olivier"
+      - family-names: "Wolf"
+        given-names: "Michael"
+    year: 2004
+    journal: "Journal of Multivariate Analysis"
+    volume: 88
+    issue: 2
+    start: 365
+    end: 411
+  - type: article
+    title: "Techniques for Verifying the Accuracy of Risk Measurement Models"
+    authors:
+      - family-names: "Kupiec"
+        given-names: "Paul H."
+    year: 1995
+    journal: "Journal of Derivatives"
+    volume: 3
+    issue: 2
+    start: 73
+    end: 84

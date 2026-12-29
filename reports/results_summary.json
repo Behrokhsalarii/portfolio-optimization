@@ -1,0 +1,200 @@
+{
+  "allocation": {
+    "as_of": "2026-12-24",
+    "capital": 100000.0,
+    "data_sha256": "07d490bbcb3b692afbce4a5765dc15b22f0f087d114b3ea3fdc6ba3e87ceb1fd",
+    "fees": 49.24101057434082,
+    "fees_bps_of_capital": 4.924101057434082,
+    "invested": 98482.02114868164,
+    "n_positions": 12,
+    "price_date": "2026-12-24",
+    "residual_cash": 1468.7378407440185,
+    "residual_cash_pct": 0.014687378407440185,
+    "target_weights_version": "e5e111f33bf5",
+    "tracking_error_l1": 0.01469461418396431,
+    "tracking_error_max": 0.0032930509246777012
+  },
+  "data_hash": "07d490bbcb3b692afbce4a5765dc15b22f0f087d114b3ea3fdc6ba3e87ceb1fd",
+  "frontier": {
+    "all_optimal": true,
+    "max_feasible_return": 0.15113527167411966,
+    "min_variance_return": 0.1268274637312658,
+    "points": 60
+  },
+  "generated_utc": "2026-12-29T19:51:38+00:00",
+  "headline": {
+    "cost_bps": 10,
+    "equal_weight": {
+      "annual_turnover": 0.7718018844717517,
+      "annual_volatility": 0.20304786463180058,
+      "arithmetic_annual_return": 0.21235437933564572,
+      "benchmark_cagr": 0.1449854842280125,
+      "cagr": 0.21122070598315523,
+      "calmar": 0.6709673049572795,
+      "cost_bps": 10.0,
+      "end": "2026-12-24",
+      "excess_cagr_vs_benchmark": 0.06623522175514274,
+      "final_growth": 3.7381392187816553,
+      "hit_rate": 0.5594002306805075,
+      "information_ratio": 0.8929140860310898,
+      "max_drawdown": -0.31480029566657297,
+      "n_rebalances": 84,
+      "sharpe": 0.9062948784751323,
+      "sortino": 1.3001631900596726,
+      "start": "2020-02-03",
+      "strategy": "1/N (equal weight, same calendar)",
+      "total_fees_paid": 10653.351703208678,
+      "years": 6.880952380952381
+    },
+    "rebalance": "monthly",
+    "rf_protocol": "13-week T-bill series (mean 0.0211)",
+    "shipped": {
+      "annual_turnover": 0.7743133970763462,
+      "annual_volatility": 0.2001085986196037,
+      "arithmetic_annual_return": 0.20272625969248514,
+      "benchmark_cagr": 0.1449854842280125,
+      "cagr": 0.20033760960373725,
+      "calmar": 0.6211121786224223,
+      "cost_bps": 10.0,
+      "end": "2026-12-24",
+      "excess_cagr_vs_benchmark": 0.05535212537572476,
+      "final_growth": 3.513039349694315,
+      "hit_rate": 0.5588235294117647,
+      "information_ratio": 0.7977220900652061,
+      "max_drawdown": -0.32254658095429756,
+      "n_rebalances": 84,
+      "sharpe": 0.8715017217737865,
+      "sortino": 1.2498271459899324,
+      "start": "2020-02-03",
+      "strategy": "shipped (regularised max-Sharpe)",
+      "total_fees_paid": 10193.215596818789,
+      "years": 6.880952380952381
+    },
+    "spy": {
+      "annual_turnover": 0.0,
+      "annual_volatility": 0.20214923323302178,
+      "arithmetic_annual_return": 0.15590505643199165,
+      "benchmark_cagr": NaN,
+      "cagr": 0.14498548422801227,
+      "calmar": 0.430003883215551,
+      "cost_bps": 0.0,
+      "end": "2026-12-24",
+      "excess_cagr_vs_benchmark": NaN,
+      "final_growth": 2.538632690762544,
+      "hit_rate": 0.5455594002306805,
+      "information_ratio": NaN,
+      "max_drawdown": -0.3371724998012039,
+      "n_rebalances": 0,
+      "sharpe": 0.631111636305765,
+      "sortino": 0.8892118597800162,
+      "start": "2020-02-03",
+      "strategy": "SPY buy & hold",
+      "total_fees_paid": 0.0,
+      "years": 6.880952380952381
+    },
+    "unregularised": {
+      "annual_turnover": 0.7831986987037631,
+      "annual_volatility": 0.2030583710553207,
+      "arithmetic_annual_return": 0.18892538496038308,
+      "benchmark_cagr": 0.1449854842280125,
+      "cagr": 0.18318981321484507,
+      "calmar": 0.5373056432047395,
+      "cost_bps": 10.0,
+      "end": "2026-12-24",
+      "excess_cagr_vs_benchmark": 0.03820432898683257,
+      "final_growth": 3.1818814764246666,
+      "hit_rate": 0.5576701268742791,
+      "information_ratio": 0.5786521187412502,
+      "max_drawdown": -0.34094153957180917,
+      "n_rebalances": 84,
+      "sharpe": 0.7908961718445584,
+      "sortino": 1.1321017226560592,
+      "start": "2020-02-03",
+      "strategy": "max-Sharpe unregularised (CAPM-SPY, LW)",
+      "total_fees_paid": 9667.707970740377,
+      "years": 6.880952380952381
+    }
+  },
+  "min_vol_agreement": {
+    "l1": 2.55877514079787e-07,
+    "max_abs": 9.10149188237952e-08,
+    "objective_gap": 9.144713597475373e-10
+  },
+  "shipped_portfolio": {
+    "effective_n": 11.889029440818927,
+    "expected_return": 0.1397084777678684,
+    "hhi": 0.08411115516012374,
+    "max_weight": 0.1,
+    "n_nonzero": 12,
+    "sharpe": 0.6393744761478636,
+    "volatility": 0.18547288567519335
+  },
+  "shipped_weights": {
+    "AAPL": 0.08762719657818761,
+    "AMZN": 0.07672468560804907,
+    "GOOGL": 0.08315054664050053,
+    "HD": 0.090988486374743,
+    "JNJ": 0.07758777834017036,
+    "JPM": 0.1,
+    "MSFT": 0.08428582065628643,
+    "NVDA": 0.08330320616294683,
+    "PG": 0.07824100173521925,
+    "UNH": 0.06638712018062462,
+    "V": 0.08272285353365061,
+    "XOM": 0.08898130418962169
+  },
+  "solver_agreement": {
+    "cvxpy_vs_pypfopt": {
+      "l1": 2.806331313720545e-07,
+      "max_abs": 6.681079675607826e-08,
+      "objective_gap": 3.247031532538358e-10
+    },
+    "slsqp_vs_cvxpy": {
+      "l1": 5.471326775599583e-07,
+      "max_abs": 1.441247461098083e-07,
+      "objective_gap": 3.2468994159984277e-10
+    },
+    "slsqp_vs_pypfopt": {
+      "l1": 4.7274396420410314e-07,
+      "max_abs": 1.6288893339710953e-07,
+      "objective_gap": 1.3211653993039363e-14
+    }
+  },
+  "solver_agreement_passed": true,
+  "tables": {
+    "allocation": 3,
+    "by_year": 7,
+    "correlation": 5,
+    "e1": 3,
+    "e1_split": 3,
+    "e2": 4,
+    "e2_cross": 3,
+    "e2_identity": 24,
+    "e2b": 4,
+    "e3": 10,
+    "e3_coverage": 1,
+    "e4": 12,
+    "e6": 3,
+    "e7": 4,
+    "e8": 4,
+    "regime_breakdown": 24,
+    "var": 6,
+    "walker_aggregate": 21
+  },
+  "var_95_historical": {
+    "exceedance_rate": 0.05465587044534413,
+    "expected": 0.050000000000000044,
+    "kupiec_p": 0.4175082037142357,
+    "var_dollars": 17159.63921587109
+  },
+  "var_99_historical": {
+    "exceedance_rate": 0.018218623481781375,
+    "expected": 0.010000000000000009,
+    "kupiec_p": 0.004344773075646106,
+    "var_dollars": 36605.68521204183
+  },
+  "window": [
+    "2015-01-02",
+    "2026-12-24"
+  ]
+}

@@ -1,0 +1,5 @@
+,problem,solver_a,solver_b,l1,max_abs,objective_gap,tolerance,passed
+0,max_sharpe,slsqp_multistart,cvxpy_clarabel,5.471326776e-07,1.441247461e-07,3.246899416e-10,0.001,True
+1,max_sharpe,slsqp_multistart,pypfopt,4.727439642e-07,1.628889334e-07,1.321165399e-14,0.001,True
+2,max_sharpe,cvxpy_clarabel,pypfopt,2.806331314e-07,6.681079676e-08,3.247031533e-10,0.001,True
+3,min_volatility,slsqp_multistart,cvxpy_clarabel,2.558775141e-07,9.101491882e-08,9.144713597e-10,0.001,True

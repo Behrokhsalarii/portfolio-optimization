@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-opt"
+version = "1.0.0"
+description = "Walk-forward, share-accounted portfolio optimisation with solver cross-validation and validated risk analytics"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "MIT" }
+authors = [{ name = "Behrokh Salari" }]
+keywords = ["quantitative-finance", "portfolio-optimization", "markowitz", "capm", "backtesting", "risk-management"]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Office/Business :: Financial :: Investment",
+  "Typing :: Typed",
+]
+
+# Runtime pins are exact: a fresh clone must reproduce the published numbers.
+dependencies = [
+  "numpy==2.3.5",
+  "pandas==2.2.3",
+  "scipy==1.17.1",
+  "pyarrow==26.0.1",
+  "scikit-learn==1.6.1",
+  "matplotlib==3.11.2",
+  "PyYAML==6.0.4",
+  "cvxpy==1.10.0",
+  "PyPortfolioOpt==1.6.0",
+]
+
+[project.optional-dependencies]
+app = ["streamlit==1.69.0"]
+dev = [
+  "pytest==9.0.3",
+  "pytest-cov==7.1.0",
+  "ruff==0.17.8",
+  "nbformat==5.11.1",
+  "nbclient==0.11.0",
+  "ipykernel==6.31.0",
+]
+report = ["reportlab==5.2.0"]
+
+[project.scripts]
+portfolio-train = "portfolio_opt.train:main"
+portfolio-backtest = "portfolio_opt.backtest_cli:main"
+portfolio-allocate = "portfolio_opt.allocate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+portfolio_opt = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["error::RuntimeWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests", "scripts", "app"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "NPY", "PT", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*" = ["E402"]
+# The report generator writes English prose containing typographic dashes (en dash,
+# minus sign, multiplication sign) on purpose: they are part of the typeset document,
+# not ambiguous identifiers. Code itself stays ASCII.
+"scripts/*" = ["E402", "RUF001", "RUF002", "RUF003"]
+"app/*" = ["RUF001", "RUF002", "RUF003"]
+
+[tool.coverage.run]
+source = ["portfolio_opt"]
+omit = ["*/tests/*"]

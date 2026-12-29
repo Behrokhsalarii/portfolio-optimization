@@ -1,0 +1,15 @@
+{
+  "as_of": "2026-12-24",
+  "capital": 100000.0,
+  "data_sha256": "07d490bbcb3b692afbce4a5765dc15b22f0f087d114b3ea3fdc6ba3e87ceb1fd",
+  "fees": 49.24101057434082,
+  "fees_bps_of_capital": 4.924101057434082,
+  "invested": 98482.02114868164,
+  "n_positions": 12,
+  "price_date": "2026-12-24",
+  "residual_cash": 1468.7378407440185,
+  "residual_cash_pct": 0.014687378407440185,
+  "target_weights_version": "e5e111f33bf5",
+  "tracking_error_l1": 0.01469461418396431,
+  "tracking_error_max": 0.0032930509246777012
+}

@@ -1,0 +1,35 @@
+# Fast local gates. Install once with:  pre-commit install
+# The heavy checks (pipeline, PDF, notebooks, docker) live in .github/workflows/ci.yml —
+# a commit hook should take seconds, not minutes.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^(notebooks/|reports/)
+      - id: end-of-file-fixer
+        exclude: ^(notebooks/|reports/)
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: ["--maxkb=512"]        # the frozen parquet snapshot is ~230 KB by design
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+        files: ^(src|tests|scripts|app)/
+
+  - repo: local
+    hooks:
+      - id: pytest-fast
+        name: pytest (fast subset of the golden regressions)
+        entry: pytest -q tests/test_capm_not_self_referential.py tests/test_labels_follow_tickers.py tests/test_metrics_fixtures.py
+        language: system
+        pass_filenames: false
+        always_run: true

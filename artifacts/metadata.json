@@ -1,0 +1,168 @@
+{
+  "config": {
+    "allocation": {
+      "capital": 100000,
+      "cash_buffer_pct": 0.0,
+      "fee_bps": 5,
+      "lot_size": 1
+    },
+    "backtest": {
+      "cost_bps": 10,
+      "initial_capital": 1000000,
+      "rebalance": "monthly",
+      "rebalance_band": 0.0,
+      "rf_constant": 0.02,
+      "rf_mode": "series",
+      "window_type": "rolling",
+      "window_years": 5
+    },
+    "data": {
+      "benchmark": "SPY",
+      "end": "2026-12-28",
+      "min_observations": 1500,
+      "rf_ticker": "^IRX",
+      "snapshot": "data/prices_snapshot.parquet",
+      "start": "2015-01-02",
+      "universe": [
+        "AAPL",
+        "MSFT",
+        "GOOGL",
+        "AMZN",
+        "NVDA",
+        "JPM",
+        "V",
+        "JNJ",
+        "PG",
+        "XOM",
+        "UNH",
+        "HD"
+      ]
+    },
+    "estimation": {
+      "bl_tau": 0.05,
+      "bl_view_confidence": 0.5,
+      "bl_views": [],
+      "mu": "capm_spy",
+      "shrinkage_target": "constant_variance",
+      "sigma": "ledoit_wolf"
+    },
+    "experiments": {
+      "bootstrap_reps": 200,
+      "cost_grid_bps": [
+        0,
+        5,
+        10,
+        25
+      ],
+      "l2_grid": [
+        0.0,
+        0.25,
+        1.0
+      ],
+      "max_weight_grid": [
+        1.0,
+        0.3,
+        0.2,
+        0.1
+      ],
+      "mc_draws": 20000,
+      "rf_sensitivity": [
+        0.0,
+        0.02,
+        0.04
+      ]
+    },
+    "optimization": {
+      "frontier_points": 60,
+      "l2_lambda": 1.0,
+      "l2_reference": "equal_weight",
+      "long_only": true,
+      "max_weight": 0.1,
+      "min_weight": 0.0,
+      "objective": "max_sharpe",
+      "slsqp_starts": 8
+    },
+    "project": {
+      "name": "portfolio-optimization",
+      "seed": 20260101
+    },
+    "returns": {
+      "convention": "simple",
+      "trading_days": 252
+    },
+    "risk": {
+      "confidence": [
+        0.95,
+        0.99
+      ],
+      "ewma_halflife": 63,
+      "horizon_days": 1,
+      "notional": 1000000
+    },
+    "root": "/home/user/portfolio-optimization"
+  },
+  "data": {
+    "benchmark": "SPY",
+    "rf_days_forward_filled": 1,
+    "rf_max_annual": 0.053480000495910646,
+    "rf_mean_annual": 0.021121848649659075,
+    "rf_min_annual": -0.0010499999672174453,
+    "rf_ticker": "^IRX",
+    "rows_dropped": 0,
+    "rows_in_file": 3013,
+    "rows_used": 3013,
+    "sha256": "07d490bbcb3b692afbce4a5765dc15b22f0f087d114b3ea3fdc6ba3e87ceb1fd",
+    "snapshot": "data/prices_snapshot.parquet",
+    "universe": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "JPM",
+      "V",
+      "JNJ",
+      "PG",
+      "XOM",
+      "UNH",
+      "HD"
+    ],
+    "window": [
+      "2015-01-02",
+      "2026-12-24"
+    ]
+  },
+  "determinism_hash": "16de6eb05314619c0df9fcd02ec4cf5d639afde9d37373af7e24393848e70d71",
+  "generated_utc": "2026-12-29T19:51:38+00:00",
+  "n_solves": 84,
+  "package_versions": {
+    "PyPortfolioOpt": "1.6.0",
+    "cvxpy": "1.10.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "pyarrow": "26.0.1",
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.17.1"
+  },
+  "project": "portfolio-optimization",
+  "seed": 20260101,
+  "shipped_weights": {
+    "AAPL": 0.08762719657818761,
+    "AMZN": 0.07672468560804907,
+    "GOOGL": 0.08315054664050053,
+    "HD": 0.090988486374743,
+    "JNJ": 0.07758777834017036,
+    "JPM": 0.1,
+    "MSFT": 0.08428582065628643,
+    "NVDA": 0.08330320616294683,
+    "PG": 0.07824100173521925,
+    "UNH": 0.06638712018062462,
+    "V": 0.08272285353365061,
+    "XOM": 0.08898130418962169
+  },
+  "solver_audit_all_success": true,
+  "solver_audit_path": "artifacts/solver_audit_shipped.csv",
+  "weights_version": "e5e111f33bf5"
+}
